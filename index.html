@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crm Election 2025</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Rechercher un Candidat</h1>
+            <h3>Rechercher Le profile d'un Candidat et Decouvrez sont grand projets pour notre Pays</h3>
+        </header>
+        <div class="search-container">
+            <div class="input-field">
+                <input type="text"
+                id="search"
+                placeholder="Entrer le nom d'un Candidat..."
+            >
+            <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            
+            <button type="submit">chercher</button>
+        </div>
+
+        <div class="info-container hidden">
+            <h3>Candidates Actualities:</h3>
+            <ul id="candidate-list">
+                <!-- list will be updated with js -->
+                <li>
+                    <div class="candidate-card">
+                        <div class="con-image">
+                            <img src="images/matomba1.JPG" alt="candidate"  >
+                        </div>
+                        <div class="candidate-info">
+                            <div class="mini-info">
+                                <div class="info">
+                                    <h2>Name:</h2>
+                                    <p>Matomba</p>
+                                </div>
+                                <div class="info">
+                                    <h5>parti poliique:</h5>
+                                    <p>PURS</p>
+                                </div>
+                            </div>
+                            <div class="">
+                            <p class="candidate-bio">Né à Douala le 30 septembre 1979, Serge Espoir Matomba est un homme politique camerounais, Premier secrétaire du Peuple uni pour la rénovation sociale (PURS). Issu d'un milieu modeste et élevé selon des valeurs chrétiennes, il est marié et auteur de plusieurs ouvrages. Dès son jeune âge, il s'est affirmé comme l'une des premières voix jeunes à dénoncer les travers du régime en place.</p>
+                          </div>
+
+                          <div class="stats">
+                            <div class="">
+                            <button>🧡</button><span id="count"> 100k</span>
+                            </div>
+                            <div class="plusBtn">
+                            <button type="submit">Plus...</button>
+                            </div>
+                        </div>
+                            
+                        </div>
+                       
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
