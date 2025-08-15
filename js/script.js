@@ -1,13 +1,16 @@
-
+const searchBtn= document.getElementById("search-btn")
+const searchInput = document.getElementById("search")
+const candidateList = document.getElementById("candidate-list")
+const errorContainer = document.getElementById("error-container")
 
 
 
 
 const candidates = [
     {/* 1 */
-        id_cand: Date.now(),
+        id: Date.now(),
         cand_name: "Paul Biya",
-        cand_image : "images/Biya1.PNG",
+        image : "images/Biya1.PNG",
         cand_bio : "Paul Biya, Le  seconde president camerounais est néé le13 fev, 1933, à Mvomeka'a Cameroun.",
         user_facebook: "https://www.facebook.com/PaulBiya.PageOfficielle",
         user_x: "",
@@ -21,7 +24,7 @@ const candidates = [
     {/* 2 */
         id: Date.now(),
         cand_name: "Issa Tchiroma",
-        image : "images/Issa(1).JPG",
+        image : "images/Issa (1).JPG",
         cand_bio : "Issa Tchiroma, née le 10 septembre 1949 in cameroon, est un Homme politique Camerounais et ancien Engenieur Ferroviere qui a servi en tant que ministre des Formation profetionel et de l'employ de 2019 a 2025",
         user_facebook: "https://facebook.com/",
         user_x: "",
@@ -35,7 +38,7 @@ const candidates = [
     {/* 3 */
         id: Date.now(),
         cand_name: "Bello Bouba Maigari",
-        image : "images/BOUBA1.jpg",
+        image : "images/BOUBA11.jpg",
         cand_bio : "Bello Bouba Maigari Né En 1947 à Benoué dans la Regio du Nord Cameroun, est un Homme politic camerounais, ancien ministre des transport de 1984-88 et ministre tourism de 2011-2025, il etais egalement 6eme Premier ministre sous Paul Biya de 1982-1983.",
         user_facebook: "https://www.facebook.com/profile.php?id=61578611122795",
         user_x: "",
@@ -75,8 +78,8 @@ const candidates = [
     },
     {/* 4 */
         id: Date.now(),
-        cand_name: "Hermine Ndam Njoya",
-        image : "images/Njoya(2).JPG",
+        cand_name: "Tomaino Hermine Ndam Njoya",
+        image : "images/Njoya(1).JPG",
         cand_bio : "née le 26 janvier 1969  au Cameroun est une femme politique, Entrepreneur et autheur, elle est actuellement la presidente de UDC et le mair Foumban",
         user_facebook: "https://facebook.com/",
         user_x: "",
@@ -88,9 +91,9 @@ const candidates = [
 
     },
     {/* 5 */
-        id_cand: Date.now(),
+        id: Date.now(),
         cand_name: "Ateki Seta Caxton",
-        cand_image : "",
+        image : "images/Ateki1.jpg",
         cand_bio : "Né en 1986 dans la region du Nord ouest au cameroun",
         user_facebook: "https://facebook.com/",
         user_tiktok: "",
@@ -195,7 +198,7 @@ const candidates = [
     {/* 9 */
         id: Date.now(),
         cand_name: "Bougha Hagbe Jacques",
-        image : "",
+        image : "images/jacque.jpg",
         cand_bio : "",
         user_facebook: "https://www.facebook.com/jacques.bouhgahagbe",
         user_x: "",
@@ -335,7 +338,7 @@ const candidates = [
     {/* 13 */
         id: Date.now(),
         cand_name: "Muna Akere Tabeng",
-        image : "images/",
+        image : "images/Akere.PNG",
         cand_bio : "",
         user_facebook: "https://facebook.com/",
         user_tiktok: "",
@@ -348,7 +351,7 @@ const candidates = [
     },
 ]
 
-console.log(candidates);
+/* console.log(candidates);
 
 const shortext = document.getElementById("test")
 const candidateImg = document.getElementById("candidate-img");
@@ -363,15 +366,85 @@ console.log(programs.cand_project);
 
 
 
-candidateImg.src = programs.image
+candidateImg.src = programs.image */
 
+searchBtn.addEventListener("click", searchUser)
 
-
-/* for (let i = 0; i < info.length; i++) {
-    if (info[i]=== info.cand_project) {
-        shortext.innerHTML = info[i]
-    }else{
-    console.log("something went wrong")  
-  }
+searchInput.addEventListener("keypress", (e)=>{
+    if (e.key === "Enter") {
+        searchUser();
+    }
     
-} ; */
+});
+
+function searchUser(){
+
+    const userInput = searchInput.value.trim();
+
+    if(userInput === ""){
+        alert("Enter a Camdidate's Name...")
+    }
+
+   const searchResult = candidates.find((candidate)=> candidate.cand_name.toLocaleLowerCase().includes(userInput.toLocaleLowerCase()) )
+
+   console.log(searchResult);
+   if(searchResult) {
+    displayCard(searchResult);
+    }else{
+        candidateList.classList.add("hidden");
+        errorContainer.classList.remove("hidden");
+        const errorMessagel = document.createElement("div")
+        errorMessagel.className=("no-candi");
+
+         errorMessagel.innerHTML=`N'est pas un Candidats au Election du octobre 12, 2025`
+
+         errorContainer.appendChild(errorMessagel);
+    }
+}
+
+function displayCard(candidate){
+
+    candidateList.textContent="";
+
+    const candidateCard = document.createElement("div")
+    candidateCard.className=("candidate-info")
+
+    candidateCard.innerHTML=`
+    <div class="candidate-card">
+    <div class="con-image">
+      <img class="img" src="${candidate.image}" alt="candidate"  >
+    </div>
+    <div class="candidate-info">
+        <div class="mini-info">
+        <div class="info">
+            <h2>Name:</h2>
+            <p>${candidate.cand_name}</p>
+        </div>
+        <div class="info">
+            <h5>parti poliique:</h5>
+            <p>${candidate.parti}</p>
+        </div>
+        <div class="">
+            <p class="candidate-bio">
+                ${candidate.cand_bio}
+            </p>
+        </div>
+        <div class="stats">
+        <div class="">
+        <button>🧡</button><span id="count"> 100k</span>
+        </div>
+        <div class="plusBtn">
+        <button type="submit" onclick="showInfo">Plus...</button>
+        </div>
+
+    </div>
+    </div>
+
+    </div>
+    `;
+
+    candidateList.appendChild(candidateCard);
+}
+
+
+
