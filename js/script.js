@@ -3,8 +3,11 @@ const searchInput = document.getElementById("search")
 const candidateList = document.getElementById("candidate-list")
 const errorContainer = document.getElementById("error-container")
 
+const showInfo = document.getElementById("show-info");
 
-
+/* window.addEventListener("load", (e)=>{
+    e.preventDefault()
+}) */
 
 const candidates = [
     {/* 1 */
@@ -351,6 +354,7 @@ const candidates = [
     },
 ]
 
+
 /* console.log(candidates);
 
 const shortext = document.getElementById("test")
@@ -382,7 +386,7 @@ function searchUser(){
     const userInput = searchInput.value.trim();
 
     if(userInput === ""){
-        alert("Enter a Camdidate's Name...")
+        alert("Enter a Camdidate's Name...");
     }
 
    const searchResult = candidates.find((candidate)=> candidate.cand_name.toLocaleLowerCase().includes(userInput.toLocaleLowerCase()) )
@@ -402,12 +406,24 @@ function searchUser(){
     }
 }
 
+candidateList.addEventListener("click", function (e) {
+
+    if(e.target && e.target.id ==="show-info"){
+        const name = e.target.getAttribute("data-name");
+
+        const infos= candidates.find(candi => candi.cand_name === name);
+    
+        displayInfo(infos)
+    }
+
+})
+
 function displayCard(candidate){
 
     candidateList.textContent="";
-
+    
     const candidateCard = document.createElement("div")
-    candidateCard.className=("candidate-info")
+    candidateCard.className=("candidate-card candidate-info");
 
     candidateCard.innerHTML=`
     <div class="candidate-card">
@@ -434,7 +450,7 @@ function displayCard(candidate){
         <button>🧡</button><span id="count"> 100k</span>
         </div>
         <div class="plusBtn">
-        <button type="submit" onclick="showInfo">Plus...</button>
+        <button type="submit" id="show-info" data-name="${candidate.cand_name}">Plus...</button>
         </div>
 
     </div>
@@ -448,3 +464,15 @@ function displayCard(candidate){
 
 
 
+function displayInfo(candidate){
+    console.log(candidate);
+    candidateList.innerHTML="";
+
+    const projectDiv = document.createElement("div");
+
+    projectDiv.innerHTML=`Here is ${candidate.cand_name} project:
+    
+    ${candidate.cand_project}
+    `;
+    candidateList.appendChild(projectDiv);
+}
